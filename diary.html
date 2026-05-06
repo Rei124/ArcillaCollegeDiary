@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary — Andrei Arcilla</title>
+  <link rel="stylesheet" href="MyDiaryDesign.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    .search-icon svg { display:block; }
+    .diary-eyebrow-icon { display:inline-flex; align-items:center; vertical-align:middle; margin-right:6px; }
+    #scrollBtn {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #1a1a1a; border: none;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(44,44,44,0.18);
+      opacity: 0; pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.35s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.35s cubic-bezier(0.22,1,0.36,1), background 0.2s;
+      z-index: 8000; padding: 0; min-width: 0;
+    }
+    #scrollBtn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #scrollBtn:hover { background: #4f7a5e; transform: translateY(-3px); box-shadow: 0 8px 28px rgba(44,44,44,0.22); }
+    #scrollBtn svg { width: 20px; height: 20px; display: block; }
+
+    /* Modal image styles */
+    .diary-modal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: inherit;
+    }
+    .diary-modal-photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 100%;
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="siteHeader">
+    <h1 class="title-name">Andrei Arcilla</h1>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="diary.html">Diary</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="diary">
+
+    <!-- DIARY HEADER -->
+    <div class="diary-header reveal">
+      <div>
+        <p class="section-eyebrow"><span class="deco-line"></span>Personal Journal</p>
+        <h1>My Entries</h1>
+        <p style="margin-top:6px;">A running record of thoughts, milestones, and moments that shaped my college years.</p>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="diary-controls reveal">
+      <div class="diary-search-wrap">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;color:var(--muted-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="diarySearch" placeholder="Search entries…" />
+      </div>
+      <div class="diary-filters" id="diaryFilters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="academic">Academic</button>
+        <button class="filter-btn" data-filter="personal">Personal</button>
+        <button class="filter-btn" data-filter="event">Event</button>
+        <button class="filter-btn" data-filter="reflection">Reflection</button>
+      </div>
+    </div>
+
+    <!-- NO RESULTS -->
+    <p class="diary-no-results" id="noResults" style="display:none;">No entries found. Try a different search or filter.</p>
+
+    <!-- ENTRIES GRID -->
+    <div class="diary-grid" id="diaryGrid">
+
+      <div class="diary-card" data-tag="event"
+           data-title="ReactJS Webinar"
+           data-month="APR" data-day="30" data-year="2026"
+           data-img="DiaryImages2/react.jpg"
+           data-full="Attended a ReactJS webinar today and it was a lot to take in but super interesting. Learning about components and how everything connects together made me want to explore it more.">
+        <div class="diary-card-top">
+          <div class="diary-date-box">
+            <span class="diary-month">APR</span>
+            <span class="diary-day">30</span>
+            <span class="diary-year">2026</span>
+          </div>
+          <span class="diary-tag tag-event">College Life</span>
+        </div>
+        <h3 class="diary-card-title">ReactJS Webinar</h3>
+        <p class="diary-card-preview">Attended a ReactJS webinar today and it was a lot to take in but super interesting. Learning about components and how everything connects together...</p>
+        <span class="diary-read-more">Read more →</span>
+      </div>
+
+      <div class="diary-card" data-tag="event"
+           data-title="Figma Webinar"
+           data-month="APR" data-day="29" data-year="2026"
+           data-img="DiaryImages2/figma.jpg"
+           data-full="Sat through a Figma webinar today and it was actually really helpful, got to learn more about designing and how to use it better. Definitely something I can use for future projects.">
+        <div class="diary-card-top">
+          <div class="diary-date-box">
+            <span class="diary-month">APR</span>
+            <span class="diary-day">29</span>
+            <span class="diary-year">2026</span>
+          </div>
+          <span class="diary-tag tag-event">College Life</span>
+        </div>
+        <h3 class="diary-card-title">Figma Webinar</h3>
+        <p class="diary-card-preview">Sat through a Figma webinar today and it was actually really helpful, got to learn more about designing and how to use it better...</p>
+        <span class="diary-read-more">Read more →</span>
+      </div>
+
+      <div class="diary-card" data-tag="event"
+           data-title="Adobe Webinar"
+           data-month="APR" data-day="28" data-year="2026"
+           data-img="DiaryImages2/adobe.jpg"
+           data-full="Attended an Adobe webinar today and honestly it was pretty interesting, learned a few things I didn't even know the app could do. Glad I joined the meeting.">
+        <div class="diary-card-top">
+          <div class="diary-date-box">
+            <span class="diary-month">APR</span>
+            <span class="diary-day">28</span>
+            <span class="diary-year">2026</span>
+          </div>
+          <span class="diary-tag tag-event">College Life</span>
+        </div>
+        <h3 class="diary-card-title">Adobe Webinar</h3>
+        <p class="diary-card-preview">Attended an Adobe webinar today and honestly it was pretty interesting, learned a few things I didn't even know the app could do...</p>
+        <span class="diary-read-more">Read more →</span>
+      </div>
+
+      <div class="diary-card" data-tag="event"
+           data-title="Day of Exhibit"
+           data-month="APR" data-day="23" data-year="2026"
+           data-img="DiaryImages2/pres.jpg"
+           data-full="Today is the day we presented our project at the exhibit. It's called EasyTix, it took us days to make and it wasn't easy, but the day finally came and we're glad we did well with it.">
+        <div class="diary-card-top">
+          <div class="diary-date-box">
+            <span class="diary-month">APR</span>
+            <span class="diary-day">23</span>
+            <span class="diary-year">2026</span>
+          </div>
+          <span class="diary-tag tag-event">College Life</span>
+        </div>
+        <h3 class="diary-card-title">Day of Exhibit</h3>
+        <p class="diary-card-preview">Today is the day we presented our project at the exhibit. It's called EasyTix, it took us days to make and it wasn't easy, but the day finally came...</p>
+        <span class="diary-read-more">Read more →</span>
+      </div>
+
+      <div class="diary-card" data-tag="event"
+           data-title="Preparation for Exhibit"
+           data-month="APR" data-day="20" data-year="2026"
+           data-img="DiaryImages2/prep.jpg"
+           data-full="Today we worked on making the chassis for our exhibit project and it was no joke, it took a lot of effort, trial and error, and patience just to get it right. Tiring but we pushed through it.">
+        <div class="diary-card-top">
+          <div class="diary-date-box">
+            <span class="diary-month">APR</span>
+            <span class="diary-day">20</span>
+            <span class="diary-year">2026</span>
+          </div>
+          <span class="diary-tag tag-event">College Life</span>
+        </div>
+        <h3 class="diary-card-title">Preparation for Exhibit</h3>
+        <p class="diary-card-preview">Today we worked on making the chassis for our exhibit project and it was no joke, it took a lot of effort, trial and error, and patience just to get it right...</p>
+        <span class="diary-read-more">Read more →</span>
+      </div>
+
+    </div>
+
+    <!-- MODAL OVERLAY -->
+    <div class="diary-modal-overlay" id="diaryOverlay">
+      <div class="diary-modal" id="diaryModal">
+
+        <!-- LEFT PHOTO -->
+        <div class="diary-modal-photo" id="modalPhoto">
+          <!-- JS will inject either an <img> or the placeholder here -->
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="diary-modal-content">
+          <button class="diary-modal-close" id="diaryClose">✕</button>
+          <div class="diary-modal-header">
+            <div class="diary-modal-date-box">
+              <span class="diary-modal-month" id="modalMonth"></span>
+              <span class="diary-modal-day" id="modalDay"></span>
+              <span class="diary-modal-year" id="modalYear"></span>
+            </div>
+            <span class="diary-modal-tag" id="modalTag"></span>
+          </div>
+          <h2 class="diary-modal-title" id="modalTitle"></h2>
+          <div class="diary-modal-divider"></div>
+          <p class="diary-modal-body" id="modalBody"></p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    document.getElementById('hamburger').addEventListener('click', function () {
+      this.classList.toggle('open');
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    function handleReveal() {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const inView  = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+        const pastTop = rect.bottom < 0;
+        if (inView) { el.classList.add('visible'); el.classList.remove('hidden-up'); }
+        else if (pastTop) { el.classList.remove('visible'); el.classList.add('hidden-up'); }
+        else { el.classList.remove('visible', 'hidden-up'); }
+      });
+    }
+    window.addEventListener('scroll', handleReveal, { passive: true });
+    handleReveal();
+
+    // ── Modal photo helper ──
+    const PLACEHOLDER_HTML = `
+      <div class="diary-modal-photo-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Photo coming soon</span>
+      </div>`;
+
+    const overlay   = document.getElementById('diaryOverlay');
+    const modalPhoto = document.getElementById('modalPhoto');
+
+    document.querySelectorAll('.diary-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalMonth').textContent = card.dataset.month;
+        document.getElementById('modalDay').textContent   = card.dataset.day;
+        document.getElementById('modalYear').textContent  = card.dataset.year;
+        document.getElementById('modalTitle').textContent = card.dataset.title;
+        document.getElementById('modalBody').textContent  = card.dataset.full;
+
+        const tag = card.dataset.tag;
+        const tagEl = document.getElementById('modalTag');
+        tagEl.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+        tagEl.className = 'diary-modal-tag diary-tag tag-' + tag;
+
+        // ── Populate photo panel ──
+        const imgSrc = card.dataset.img ? card.dataset.img.trim() : '';
+        if (imgSrc) {
+          modalPhoto.innerHTML = `<img src="${imgSrc}" alt="${card.dataset.title}">`;
+        } else {
+          modalPhoto.innerHTML = PLACEHOLDER_HTML;
+        }
+
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('diaryClose').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Search & Filter ──
+    const searchInput = document.getElementById('diarySearch');
+    const filterBtns  = document.querySelectorAll('.filter-btn');
+    let activeFilter  = 'all';
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+      document.querySelectorAll('.diary-card').forEach(card => {
+        const title   = card.dataset.title.toLowerCase();
+        const content = card.dataset.full.toLowerCase();
+        const tag     = card.dataset.tag;
+        const matchesSearch = !query || title.includes(query) || content.includes(query);
+        const matchesFilter = activeFilter === 'all' || tag === activeFilter;
+        card.style.display = matchesSearch && matchesFilter ? '' : 'none';
+        if (matchesSearch && matchesFilter) visible++;
+      });
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        filterCards();
+      });
+    });
+
+    // ── Scroll Button ──
+    const scrollBtn  = document.getElementById('scrollBtn');
+    const scrollIcon = document.getElementById('scrollIcon');
+    function updateScrollBtn() {
+      const scrollable = document.body.scrollHeight > window.innerHeight * 1.5;
+      if (!scrollable) { scrollBtn.classList.remove('visible'); return; }
+      const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 100;
+      scrollBtn.classList.add('visible');
+      scrollIcon.setAttribute('points', atBottom ? '6 15 12 9 18 15' : '6 9 12 15 18 9');
+      scrollBtn.setAttribute('aria-label', atBottom ? 'Scroll to top' : 'Scroll down');
+    }
+    scrollBtn.addEventListener('click', () => {
+      const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 100;
+      if (atBottom) window.scrollTo({ top: 0, behavior: 'smooth' });
+      else window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', updateScrollBtn, { passive: true });
+    updateScrollBtn();
+  </script>
+
+  <!-- SCROLL BUTTON -->
+  <button id="scrollBtn" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline id="scrollIcon" points="6 9 12 15 18 9"/>
+    </svg>
+  </button>
+
+</body>
+</html>
